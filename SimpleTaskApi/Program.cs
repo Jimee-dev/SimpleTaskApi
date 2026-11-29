@@ -3,8 +3,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using SimpleTaskApi.Data;
-using SimpleTaskApi.Services;
 using SimpleTaskApi.Middleware;
+using SimpleTaskApi.Repositories;
+using SimpleTaskApi.Services;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,6 +15,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("TaskDb"));
 
 // 2. Dependency Injection Register karyu
+builder.Services.AddScoped<ITaskRepository, TaskRepository>();
 builder.Services.AddScoped<ITaskService, TaskService>();
 
 // 3. JWT Authentication Register karyu
