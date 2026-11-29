@@ -10,6 +10,8 @@ A clean, production-structured RESTful Web API built with **.NET** demonstrating
 - **Global Exception Handling:** Custom middleware for centralized error responses.
 - **Async/Await:** Non-blocking asynchronous database operations.
 - **In-Memory Database:** Zero external DB setup required (EF Core In-Memory).
+- **Repository Pattern (N-Tier Architecture):** Separated data access logic (`ITaskRepository` & `TaskRepository`) from business logic (`TaskService`).
+
 
 ## 🛠️ How to Run
 1. Clone the repository.
